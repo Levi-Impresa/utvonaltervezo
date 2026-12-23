@@ -74,9 +74,19 @@ fieldset{border:0;margin:0 0 8px;padding:0}legend{padding:0;margin-bottom:8px;fo
 .jelmagyarazat{display:flex;gap:10px;align-items:center;font-size:14px}
 @media (max-width:720px) and (orientation:portrait){
  :root{--ter:20px}
- body{flex-direction:column;height:100dvh}.terkep{flex:none;height:36dvh;order:-1}.panel,.panel.szeles{width:100%;flex:1;min-height:0;padding-bottom:max(var(--ter),env(safe-area-inset-bottom))}
+ body{flex-direction:column;height:100dvh}.terkep{flex:1 1 0;min-height:0;order:-1}
+ /* a panel csak annyi helyet kér, amennyi kell; a többi a térképé */
+ .panel,.panel.szeles{width:100%;flex:0 0 auto;max-height:60dvh;padding-bottom:max(var(--ter),env(safe-area-inset-bottom))}
  .valaszt .fej{display:none}
- body.ir .terkep{height:20dvh}
+ /* választáskor az útvonalak vannak elöl, a címek alattuk */
+ .valaszt #vonasok{order:-2}.valaszt #szakasz{order:-1}.valaszt .lent{margin-bottom:0;padding-bottom:12px;bottom:-20px}
+ .kezdo .vonasok{display:none}
+ #tartalom{gap:12px}#szakasz{margin-top:4px}
+ .tervezo:has(.szerk) .panel,.osszesito .panel{height:56dvh} /* szerkesztés közben ne ugráljon a térkép */
+ .tervezo:has(.adat,.kesz,.lista) .panel{max-height:76dvh} /* itt a kérdések a fontosak */
+ .panel .lent{padding-top:10px;padding-bottom:max(16px,env(safe-area-inset-bottom))}
+ .sor{padding:7px 12px}
+ body.ir .panel{flex:1 1 0;max-height:none}body.ir .terkep{flex:0 0 20dvh}
 }
 @media (max-height:600px){.lent{position:static}.valaszt .fej{display:none}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

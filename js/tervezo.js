@@ -24,7 +24,7 @@ function lep(ir) { const A = ir < 0 ? s.multA : s.multE; if (!A.length) return; 
 function ment() { try { const { hiba, torolt, kuld, ...x } = s; sessionStorage.setItem(TAR, JSON.stringify({ d: D.datum, x })); } catch { /* privát mód */ } }
 function betolt() { try { const m = JSON.parse(sessionStorage.getItem(TAR)); if (m?.d === D.datum) s = { ...s, ...m.x }; } catch { /* nincs mentés */ } }
 
-function pontotAd(w, p, nev) { const q = { ...p, nev: nev || H.pontNeve(p) }; const x = { a: s.a, b: s.b, [w]: q }; if (x.a && x.b && pk(x.a) === pk(x.b)) { s.hiba = 'Az indulás és a cél ugyanaz a hely. Válasszon másikat.'; return rajzol(); } s.hiba = ''; valtoztat({ [w]: q, vias: [], sel: 0, lap: x.a && x.b ? 'valaszt' : 'terv' }); rajzol(); if (x.a && x.b) igazit(); else T.setView([q.lat, q.lng], Math.max(T.getZoom(), 14), { animate: false }); }
+function pontotAd(w, p, nev) { const q = { ...p, nev: nev || H.pontNeve(p) }; const x = { a: s.a, b: s.b, [w]: q }; if (x.a && x.b && pk(x.a) === pk(x.b)) { s.hiba = 'Az indulás és a cél ugyanaz a hely. Válasszon másikat.'; return rajzol(); } s.hiba = ''; valtoztat({ [w]: q, vias: [], sel: 0, lap: x.a && x.b ? 'valaszt' : 'terv' }); rajzol(); if (x.a && x.b) igazit(); else { T.invalidateSize({ pan: false }); T.setView([q.lat, q.lng], Math.max(T.getZoom(), 14), { animate: false }); } }
 function melyikSzakasz(ll) { const r = szerkesztett(); if (!r) return 0; let b = 1e9, k = 0; const p = T.latLngToLayerPoint(ll); r.szakaszok.forEach((sz, i) => { const v = H.adatok(sz).vonal.map((x) => T.latLngToLayerPoint(x)); for (let j = 1; j < v.length; j++) { const d = L.LineUtil.pointToSegmentDistance(p, v[j - 1], v[j]); if (d < b) { b = d; k = i; } } }); return k; }
 const snap = (ll) => { const p = H.legkozelebb(ll.lat, ll.lng); return { ...p, nev: H.pontNeve(p) }; };
 
@@ -98,7 +98,7 @@ const LAP = {
   kesz: () => `<p>Már csak a kódot kell visszavinnie a kérdőívbe:</p><div class="kod" id="kod">${esc(s.kod)}</div><button class="fo nagy" type="button" data-t="masol">Kód másolása</button><ol class="lepes"><li><b>1</b><span>Másolja ki a kódot a fenti gombbal.</span></li><li><b>2</b><span>Térjen vissza a kérdőív lapjára.</span></li><li><b>3</b><span>Illessze be a „Honnan indul és hová tart az utazása?” kérdés alatti mezőbe.</span></li></ol>`,
 };
 function rajzol(csakPanel) {
-  const terv = s.lap === 'terv' || s.lap === 'valaszt', [c, a] = FEJ[s.lap](); $('cim').textContent = c; $('alcim').textContent = a; $('tartalom').className = s.lap;
+  const terv = s.lap === 'terv' || s.lap === 'valaszt', [c, a] = FEJ[s.lap](); $('cim').textContent = c; $('alcim').textContent = a; $('tartalom').className = s.lap + (s.lap === 'terv' && !s.multA.length && !s.multE.length ? ' kezdo' : '');
   $('pontok').hidden = !terv; $('vonasok').hidden = !(terv || s.lap === 'szerk');
   for (const w of ['a', 'b']) { const i = $('be-' + w); if (gepel?.w !== w) i.value = s[w]?.nev || ''; i.classList.toggle('aktiv', s.akt === w); }
   const tl = $('talalatok'); tl.hidden = !(terv && gepel && gepel.t.trim().length > 1); if (!tl.hidden) tl.innerHTML = talal.length ? talal.map((t, i) => `<button class="talalat" type="button" data-t="talalat" data-v="${i}">${esc(t.nev)}</button>`).join('') : '<p>Nincs ilyen cím a térképen. Próbálja csak az utcanévvel, vagy kattintson a térképre.</p>';
