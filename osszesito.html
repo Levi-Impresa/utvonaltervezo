@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Beküldött útvonalak</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="vendor/leaflet.css">
+<link rel="stylesheet" href="css/oldal.css">
+</head>
+<body class="osszesito">
+<main class="panel szeles">
+  <div id="tartalom">
+    <header class="fej"><h1>Beküldött útvonalak</h1><p id="osszeg">A megtekintéshez írja be a kulcsot.</p></header>
+    <form id="belepes" style="display:grid;gap:12px"><label for="kulcs" style="font-weight:600">Kulcs</label><input id="kulcs" type="password" autocomplete="off" required><p class="hiba" id="hiba" role="alert" hidden></p><button class="fo nagy">Megnyitom</button></form>
+    <div id="nezet" hidden style="display:grid;gap:16px">
+      <div class="szurok"><label>Mivel<select id="f-jarmu"></select></label><label>Rendszeresség<select id="f-gyak"></select></label></div>
+      <label class="keres" style="font-size:14px;font-weight:600;display:grid;gap:4px">Kód vagy utca keresése<input id="f-kod" type="search" style="font-size:16px;font-weight:400"></label>
+      <div class="jelmagyarazat"><span>Kevesen</span><svg width="72" height="14" viewBox="0 0 72 14" aria-hidden="true"><path d="M0 6L72 0V14L0 8Z" fill="#1b4db1"/></svg><span>Sokan járnak erre</span></div>
+      <table class="tabla"><thead><tr><th scope="col" style="width:56%">Útvonal</th><th scope="col">Mivel</th><th scope="col">Hossz</th></tr></thead><tbody id="sorok"></tbody></table>
+      <p id="ures" class="sugo" hidden>Ilyen útvonal még nincs.</p>
+      <div class="lent"><div class="ket"><button class="halk" type="button" id="frissit">Frissítem</button><button class="fo" type="button" id="letolt">Letöltöm táblázatként</button></div></div>
+    </div>
+  </div>
+</main>
+<div class="terkep" id="terkep" role="application" aria-label="A beküldött útvonalak térképe"></div>
+<script src="vendor/leaflet.js"></script>
+<script type="module" src="js/osszesito.js"></script>
+</body>
+</html>

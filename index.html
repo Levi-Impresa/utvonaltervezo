@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Debrecen – útvonalak megadása</title>
+<meta name="description" content="Adja meg a térképen, merre szokott közlekedni Debrecenben.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="vendor/leaflet.css">
+<link rel="stylesheet" href="css/oldal.css">
+<link rel="preload" href="adat/halo.json" as="fetch" crossorigin>
+</head>
+<body class="tervezo">
+<main class="panel" id="panel">
+  <div id="toltes" role="status">Az úthálózat betöltése…</div>
+  <div id="tartalom" hidden>
+    <header class="fej"><h1 id="cim"></h1><p id="alcim"></p></header>
+
+    <section id="pontok" class="pontok">
+      <span class="jel" aria-hidden="true">A</span>
+      <input id="be-a" aria-label="Honnan indul?" placeholder="Honnan indul?" autocomplete="off" enterkeyhint="search">
+      <button class="halk csere" type="button" data-t="csere" aria-label="Indulás és cél cseréje"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3v13M6 16l-3-3M6 16l3-3M14 17V4M14 4l-3 3M14 4l3 3"/></svg></button>
+      <span class="jel negyzet" aria-hidden="true">B</span>
+      <input id="be-b" aria-label="Hová tart?" placeholder="Hová tart?" autocomplete="off" enterkeyhint="search">
+    </section>
+    <div id="talalatok" class="talalatok" hidden></div>
+    <p id="sugo" class="sugo" aria-live="polite"></p>
+    <div id="vonasok" class="vonasok">
+      <button class="halk" type="button" data-t="vissza">Vissza</button><button class="halk" type="button" data-t="elore">Előre</button><button class="halk" type="button" data-t="torles">Mindet törlöm</button>
+    </div>
+    <div id="szakasz"></div>
+  </div>
+</main>
+<div class="terkep" id="terkep" role="application" aria-label="Debrecen térképe"></div>
+<noscript>Az oldal használatához engedélyezze a JavaScriptet.</noscript>
+<script src="vendor/leaflet.js"></script>
+<script type="module" src="js/tervezo.js"></script>
+</body>
+</html>
